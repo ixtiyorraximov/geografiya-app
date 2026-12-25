@@ -65,6 +65,8 @@
         '<div class="row"><h2>' + esc(c.title) + ": " + esc(c.subtitle) + '</h2></div>' +
         '<p>' + list.length + ' ta mavzu · test o‘tilgan: ' + done + '/' + list.length + '</p></button>';
     });
+    html += '<button class="card" data-go="#/about"><div class="row"><h2>Dasturchilar haqida</h2><span class="pill">Aloqa</span></div>' +
+      '<p>Muallif haqida ma’lumot va bog‘lanish</p></button>';
     app.innerHTML = html;
     updateBadge();
   }
@@ -86,6 +88,22 @@
       });
     });
     app.innerHTML = html;
+    updateBadge();
+  }
+
+  function viewAbout() {
+    setHeader("Dasturchilar haqida", true);
+    app.innerHTML =
+      '<div class="about">' +
+        '<img class="author" src="author.jpg" alt="Raximov Ixtiyor Baxtiyor o‘g‘li">' +
+        '<h2>Raximov Ixtiyor Baxtiyor o‘g‘li</h2>' +
+        '<p class="role">Namangan davlat pedagogika instituti o‘qituvchisi</p>' +
+        '<div class="contact">' +
+          '<a class="contact-row" href="tel:+998939126611"><span class="ci">📞</span><span><small>Telefon</small><b>+998 93 912 66 11</b></span></a>' +
+          '<a class="contact-row" href="https://t.me/Raximov1xtiyor"><span class="ci">✈️</span><span><small>Telegram</small><b>@Raximov1xtiyor</b></span></a>' +
+        '</div>' +
+        '<p class="muted about-note">Takliflar, hamkorlik va dastur bo‘yicha fikrlar uchun Telegram orqali yozing.</p>' +
+      '</div>';
     updateBadge();
   }
 
@@ -221,6 +239,7 @@
     var h = location.hash || "#/";
     var parts = h.replace(/^#\/?/, "").split("/");
     quizState = (parts[0] === "topic" && parts[2] === "test") ? quizState : null;
+    if (parts[0] === "about") return viewAbout();
     if (parts[0] === "course" && parts[1]) return viewCourse(parts[1]);
     if (parts[0] === "topic" && parts[1]) {
       var tab = parts[2] || "lesson";

@@ -26,7 +26,16 @@ class MainActivity : Activity() {
         webView.webChromeClient = WebChromeClient()
         // Tashqi havolalar yo'q: barcha sahifalar ilova ichida qoladi
         webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean = false
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                // Telefon va Telegram havolalari tashqi ilovada ochiladi; ichki sahifalar WebView'da qoladi
+                if (url == null || url.startsWith("file:")) return false
+                return try {
+                    startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                    true
+                } catch (e: Exception) {
+                    false
+                }
+            }
         }
 
         if (savedInstanceState != null) {

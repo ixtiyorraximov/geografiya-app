@@ -86,3 +86,18 @@ h3.sec{position:relative;margin:22px 0 10px;font-family:Georgia,serif;font-size:
 .hw textarea:focus{outline:none;border-color:var(--turq)}
 .hw .saved{font-size:12px;color:var(--mut);margin-top:4px}
 .muted{color:var(--mut);font-size:14px}
+
+/* Dasturchilar haqida */
+.about{background:var(--paper);border:1.5px solid var(--gold);border-radius:20px;padding:22px 18px 18px;text-align:center;
+  box-shadow:0 4px 0 var(--gold-l),0 10px 22px rgba(30,58,138,.12);
+  background-image:radial-gradient(circle at 50% 0%,rgba(27,127,158,.14),transparent 55%)}
+.about .author{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 6px 16px rgba(30,58,138,.3)}
+.about h2{font-family:Georgia,serif;color:var(--lazur);margin:14px 0 4px;font-size:21px;line-height:1.3}
+.about .role{color:var(--terra);font-weight:700;margin:0 0 16px}
+.contact{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:6px}
+.contact-row{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.contact-row:hover{border-color:var(--turq)}
+.contact-row .ci{font-size:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#E6F3F6;border:1px solid #BFE0E8;border-radius:50%}
+.contact-row small{display:block;color:var(--mut);font-size:12px}
+.contact-row b{color:var(--lazur);font-size:16px}
+.about-note{margin-top:14px}
