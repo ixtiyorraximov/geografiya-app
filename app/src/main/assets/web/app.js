@@ -21,10 +21,16 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function allTopics(c) {
+    var out = [];
+    c.groups.forEach(function (g) { g.topics.forEach(function (t) { out.push(t); }); });
+    return out;
+  }
   function findTopic(id) {
     for (var i = 0; i < COURSES.length; i++) {
-      for (var j = 0; j < COURSES[i].topics.length; j++) {
-        if (COURSES[i].topics[j].id === id) return { course: COURSES[i], topic: COURSES[i].topics[j] };
+      var list = allTopics(COURSES[i]);
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === id) return { course: COURSES[i], topic: list[j] };
       }
     }
     return null;
@@ -50,12 +56,14 @@
   // ---------- Sahifalar ----------
   function viewHome() {
     setHeader("Geografiya", false);
-    var html = '<p class="muted">Mavzuni tanlang: har bir mavzuda tushuntirish, online test va uy vazifasi bor.</p>';
+    var html = '<div style="text-align:center;margin:8px 0 4px"><img src="icon.png" alt="" width="104" height="104" style="border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.15)"></div>' +
+      '<p class="muted">Mavzuni tanlang: har bir mavzuda tushuntirish, online test va uy vazifasi bor.</p>';
     COURSES.forEach(function (c) {
-      var done = c.topics.filter(function (t) { return topicDone(t.id); }).length;
+      var list = allTopics(c);
+      var done = list.filter(function (t) { return topicDone(t.id); }).length;
       html += '<button class="card" data-go="#/course/' + c.id + '">' +
         '<div class="row"><h2>' + esc(c.title) + ": " + esc(c.subtitle) + '</h2></div>' +
-        '<p>' + c.topics.length + ' ta mavzu · test o‘tilgan: ' + done + '/' + c.topics.length + '</p></button>';
+        '<p>' + list.length + ' ta mavzu · test o‘tilgan: ' + done + '/' + list.length + '</p></button>';
     });
     app.innerHTML = html;
     updateBadge();
@@ -66,13 +74,16 @@
     if (!c) return viewHome();
     setHeader(c.title + ": " + c.subtitle, true);
     var html = "";
-    c.topics.forEach(function (t, i) {
-      var r = getResults()[t.id];
-      var pill = topicDone(t.id) ? '<span class="pill done">Test o‘tildi</span>' :
-        (r ? '<span class="pill">' + r.best + "%</span>" : '<span class="pill">Yangi</span>');
-      html += '<button class="card" data-go="#/topic/' + t.id + '">' +
-        '<div class="row"><h2>' + (i + 1) + ". " + esc(t.title) + '</h2>' + pill + '</div>' +
-        '<p>Tushuntirish · 4 ta test · ' + t.homework.length + ' ta uy vazifasi</p></button>';
+    c.groups.forEach(function (g) {
+      html += '<h3 class="sec">' + esc(g.title) + "</h3>";
+      g.topics.forEach(function (t, i) {
+        var r = getResults()[t.id];
+        var pill = topicDone(t.id) ? '<span class="pill done">Test o‘tildi</span>' :
+          (r ? '<span class="pill">' + r.best + "%</span>" : '<span class="pill">Yangi</span>');
+        html += '<button class="card" data-go="#/topic/' + t.id + '">' +
+          '<div class="row"><h2>' + esc(t.title) + '</h2>' + pill + '</div>' +
+          '<p>Tushuntirish · ' + t.quiz.length + ' ta test · ' + t.homework.length + ' ta uy vazifasi</p></button>';
+      });
     });
     app.innerHTML = html;
     updateBadge();
@@ -201,7 +212,7 @@
   // ---------- Yuqoridagi nishon ----------
   function updateBadge() {
     var total = 0, done = 0;
-    COURSES.forEach(function (c) { c.topics.forEach(function (t) { total++; if (topicDone(t.id)) done++; }); });
+    COURSES.forEach(function (c) { allTopics(c).forEach(function (t) { total++; if (topicDone(t.id)) done++; }); });
     badge.textContent = done + "/" + total + " test";
   }
 
