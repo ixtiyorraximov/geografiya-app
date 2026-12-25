@@ -56,8 +56,8 @@
   // ---------- Sahifalar ----------
   function viewHome() {
     setHeader("Geografiya", false);
-    var html = '<div style="text-align:center;margin:8px 0 4px"><img src="icon.png" alt="" width="104" height="104" style="border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.15)"></div>' +
-      '<p class="muted">Mavzuni tanlang: har bir mavzuda tushuntirish, online test va uy vazifasi bor.</p>';
+    var html = '<div class="hero"><img src="icon.png" alt="" width="112" height="112">' +
+      '<h2>Xush kelibsiz!</h2><p>Mavzuni tanlang: tushuntirish, online test va uy vazifasi.</p></div>';
     COURSES.forEach(function (c) {
       var list = allTopics(c);
       var done = list.filter(function (t) { return topicDone(t.id); }).length;

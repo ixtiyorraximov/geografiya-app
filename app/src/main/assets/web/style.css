@@ -1,42 +1,88 @@
-:root{--g:#1f7a4d;--g2:#e8f5ee;--ink:#1d2430;--mut:#667085;--line:#e4e7ec;--bad:#c0392b;--ok:#1e8e3e;--bg:#f7f9fb}
+/* O‘zbek milliy uslubi: firuza, lazur, oltin va krem ranglar; geometrik naqsh (ikat/suzani ruhi) */
+:root{
+  --turq:#1B7F9E; --turq-d:#0E5a72; --lazur:#1E3A8A; --gold:#C9A227; --gold-l:#E9D28A;
+  --cream:#FBF6EA; --paper:#FFFDF7; --terra:#B5482B; --ink:#1d2430; --mut:#5b6573; --line:#E6D9B8;
+  --ok:#1e8e3e; --bad:#B5482B;
+  --naqsh:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><g fill='none' stroke='%23C9A227' stroke-width='1.2' opacity='.55'><path d='M20 4 L36 20 L20 36 L4 20 Z'/><circle cx='20' cy='20' r='4'/><path d='M0 0 L8 8 M40 0 L32 8 M0 40 L8 32 M40 40 L32 32'/></g></svg>");
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--g);color:#fff}
-.top h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon-btn{background:none;border:0;color:#fff;font-size:22px;padding:0 6px;cursor:pointer}
-.badge{background:#fff;color:var(--g);border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.55;
+  background-image:var(--naqsh);background-size:40px 40px;background-attachment:fixed}
+/* Yuqori panel: lazur-firuza gradient, oltin chiziq, naqsh */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;
+  background:linear-gradient(135deg,var(--lazur) 0%,var(--turq) 60%,#2aa0a8 100%);
+  border-bottom:3px solid var(--gold);box-shadow:0 3px 10px rgba(30,58,138,.25)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 16px);opacity:.9}
+.top h1{font-family:Georgia,"Times New Roman",serif;font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.icon-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.badge{background:var(--gold-l);color:var(--lazur);border-radius:14px;padding:3px 11px;font-size:13px;font-weight:700;border:1px solid var(--gold)}
 .badge:empty{display:none}
-main{max-width:720px;margin:0 auto;padding:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit}
-.card:hover{border-color:var(--g)}
-.card h2{margin:0 0 4px;font-size:18px}
+main{max-width:740px;margin:0 auto;padding:18px 16px 40px}
+
+/* Bosh sahifa: logotip va bosh banner */
+.hero{text-align:center;margin:6px 0 14px}
+.hero img{border-radius:24px;box-shadow:0 6px 18px rgba(30,58,138,.3);border:3px solid var(--gold)}
+.hero h2{font-family:Georgia,serif;color:var(--lazur);margin:10px 0 2px;font-size:22px}
+.hero p{color:var(--mut);margin:0 0 8px}
+
+/* Ornamentli bo'lim sarlavhasi */
+h3.sec{position:relative;margin:22px 0 10px;font-family:Georgia,serif;font-size:17px;color:var(--lazur);padding:6px 10px 6px 14px;
+  background:linear-gradient(90deg,rgba(201,162,39,.18),rgba(201,162,39,0));border-left:5px solid var(--gold);border-radius:4px}
+
+/* Kartalar: oltin chegara, burchakda naqsh */
+.card{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px;
+  cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit;
+  box-shadow:0 2px 0 var(--gold-l),0 6px 14px rgba(30,58,138,.07);transition:transform .12s,border-color .12s,box-shadow .12s;overflow:hidden}
+.card::before{content:"";position:absolute;right:-6px;top:-6px;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle,rgba(27,127,158,.16) 0 40%,transparent 41%),repeating-conic-gradient(var(--gold) 0 10deg,transparent 10deg 20deg);opacity:.25}
+.card:hover,.card:focus{border-color:var(--turq);transform:translateY(-1px);box-shadow:0 2px 0 var(--gold),0 10px 18px rgba(27,127,158,.15);outline:none}
+.card h2{margin:0 0 4px;font-family:Georgia,serif;font-size:18px;color:var(--lazur)}
 .card p{margin:0;color:var(--mut);font-size:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pill{font-size:12px;border-radius:10px;padding:2px 8px;background:var(--g2);color:var(--g);white-space:nowrap}
-.pill.done{background:var(--ok);color:#fff}
-.tabs{display:flex;gap:6px;margin:4px 0 14px;background:#eef1f5;border-radius:12px;padding:4px}
-.tabs button{flex:1;border:0;background:transparent;padding:9px 4px;border-radius:9px;font:inherit;font-size:14px;cursor:pointer;color:var(--mut)}
-.tabs button.on{background:#fff;color:var(--g);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-h3.sec{margin:18px 0 6px;font-size:16px;color:var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:12px;border-radius:12px;padding:3px 10px;background:#E6F3F6;color:var(--turq-d);border:1px solid #BFE0E8;white-space:nowrap;font-weight:600}
+.pill.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* Tablar: milliy lentaga o'xshash */
+.tabs{display:flex;gap:6px;margin:4px 0 16px;background:var(--paper);border:1.5px solid var(--gold);border-radius:14px;padding:5px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:linear-gradient(180deg,var(--turq),var(--turq-d));color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(14,90,114,.35)}
+
+/* Dars matni */
+.lesson{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:6px 18px 14px}
+.lesson h3.sec:first-child{margin-top:12px}
 .lesson p{margin:0 0 10px}
-.keybox{background:var(--g2);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px}
-.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%}
-.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
-.btn:disabled{opacity:.5;cursor:default}
-.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.q .n{font-size:12px;color:var(--mut)}
-.q .t{font-weight:600;margin:4px 0 10px}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.keybox{background:linear-gradient(135deg,#FFF6DA,#FBEBC0);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:14px;color:#5a4610}
+.keybox b{color:var(--terra)}
+
+/* Tugmalar: firuza-oltin */
+.btn{background:linear-gradient(180deg,var(--turq) 0%,var(--turq-d) 100%);color:#fff;border:1.5px solid var(--gold);border-radius:14px;
+  padding:13px 18px;font:inherit;font-weight:700;letter-spacing:.2px;cursor:pointer;width:100%;box-shadow:0 4px 10px rgba(14,90,114,.3)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--paper);color:var(--turq-d);border:1.5px solid var(--turq);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+
+/* Test */
+.result{text-align:center;background:var(--paper);border:1.5px solid var(--gold);border-radius:18px;padding:22px 18px;margin-bottom:16px;
+  background-image:radial-gradient(circle at 50% 0%,rgba(201,162,39,.18),transparent 60%)}
+.result .big{font-family:Georgia,serif;font-size:40px;font-weight:700;color:var(--lazur)}
+.progress{height:10px;background:#EFE6CF;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.progress>div{height:100%;background:repeating-linear-gradient(90deg,var(--turq) 0 12px,var(--gold) 12px 16px)}
+.q{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 0 var(--gold-l)}
+.q .n{font-size:12px;color:var(--terra);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.q .t{font-weight:700;margin:6px 0 12px;font-size:16px;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--turq)}
 .opt:disabled{cursor:default}
-.opt.right{border-color:var(--ok);background:#e9f7ee}
-.opt.wrong{border-color:var(--bad);background:#fdecea}
-.exp{font-size:14px;color:var(--mut);margin-top:6px}
-.result{text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
-.result .big{font-size:36px;font-weight:700;color:var(--g)}
-.hw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.hw label{display:flex;gap:8px;align-items:flex-start;font-weight:600}
-.hw textarea{width:100%;min-height:80px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.opt.right{border-color:var(--ok);background:#E9F7EE;color:#14532d;font-weight:600}
+.opt.wrong{border-color:var(--bad);background:#FBEAE4;color:#7a2a14}
+.exp{font-size:14px;color:var(--mut);margin-top:8px;padding:8px 10px;border-left:4px solid var(--gold);background:#FFFBEF;border-radius:6px}
+
+/* Uy vazifasi */
+.hw{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 0 var(--gold-l)}
+.hw label{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--lazur)}
+.hw input[type=checkbox]{accent-color:var(--turq);width:18px;height:18px;margin-top:3px}
+.hw textarea{width:100%;min-height:84px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical;background:#fff}
+.hw textarea:focus{outline:none;border-color:var(--turq)}
 .hw .saved{font-size:12px;color:var(--mut);margin-top:4px}
-.progress{height:8px;background:#e4e7ec;border-radius:6px;overflow:hidden;margin:8px 0 16px}
-.progress>div{height:100%;background:var(--g)}
 .muted{color:var(--mut);font-size:14px}
